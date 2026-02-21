@@ -5,50 +5,45 @@ import java.util.LinkedList;
 import java.util.Random;
 import java.util.TreeSet;
 
-public class CollectionPerfomanceTests {
+public class CollectionPerformanceTests {
     static final int N = 3_000_000;
     final static int[] values = fillArray(N);
     final static int[] valuesToSearch = fillArray(3_000);
-    //	Modify the methods so that they return the appropriate collections.
-//	Add performance tests for:
-//
-//	searching for a single element,
-//
-//	searching for an array of elements,
-//
-//	removing an array of elements,
-//
-//	iterating over the collection.
+
     public static void main(String[] args) {
-        System.out.println("====================   add   ====================");
+        System.out.println("=================   add   ===================");
         ArrayList<Integer> arrayList = add_ArrayList(values);
         LinkedList<Integer> linkedList = add_LinkedList(values);
         HashSet<Integer> hashSet = add_HashSet(values);
         LinkedHashSet<Integer> linkedHashSet = add_LinkedHashSet(values);
         TreeSet<Integer> treeSet = add_TreeSet(values);
+        System.out.println();
 
-        System.out.println("==============  contains single  =================");
+        System.out.println("============  contains single  ===============");
         containsSingle(arrayList);
         containsSingle(linkedList);
         containsSingle(hashSet);
         containsSingle(linkedHashSet);
         containsSingle(treeSet);
+        System.out.println();
 
-        System.out.println("=============  contains array  ===================");
+        System.out.println("=============  contains array  ===============");
         containsArray(arrayList, valuesToSearch);
         containsArray(linkedList, valuesToSearch);
         containsArray(hashSet, valuesToSearch);
         containsArray(linkedHashSet, valuesToSearch);
         containsArray(treeSet, valuesToSearch);
+        System.out.println();
 
-        System.out.println("========iterate============");
+        System.out.println("=================  iterate  ===================");
         iteration(arrayList);
         iteration(linkedList);
         iteration(hashSet);
         iteration(linkedHashSet);
         iteration(treeSet);
+        System.out.println();
 
-        System.out.println("=====remove array=====");
+        System.out.println("==============  remove array  ===============");
         removeArray(arrayList, valuesToSearch);
         removeArray(linkedList, valuesToSearch);
         removeArray(hashSet, valuesToSearch);
